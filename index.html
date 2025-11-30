@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteFlow - Gestão de Notas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-sticky-note"></i> NoteFlow</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar notas...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="sidebar-actions">
+                <button class="btn-primary" id="newNoteBtn">
+                    <i class="fas fa-plus"></i> Nova Nota
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><i class="fas fa-home"></i> Todas as Notas</li>
+                    <li><i class="fas fa-star"></i> Importantes</li>
+                    <li><i class="fas fa-tag"></i> Categorias</li>
+                    <li><i class="fas fa-trash"></i> Lixeira</li>
+                </ul>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name">Utilizador</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h2 id="currentView">Todas as Notas</h2>
+                <div class="header-actions">
+                    <button class="btn-icon" id="toggleView">
+                        <i class="fas fa-grid"></i>
+                    </button>
+                    <button class="btn-icon" id="sortBtn">
+                        <i class="fas fa-sort"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Notes Grid -->
+            <div class="notes-grid" id="notesGrid">
+                <!-- Notes will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-sticky-note"></i>
+                <h3>Nenhuma nota encontrada</h3>
+                <p>Crie sua primeira nota clicando no botão "Nova Nota"</p>
+            </div>
+        </main>
+
+        <!-- Note Editor Modal -->
+        <div class="modal" id="noteEditor">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <input type="text" id="noteTitle" placeholder="Título da nota...">
+                    <div class="modal-actions">
+                        <button class="btn-icon" id="toggleImportant">
+                            <i class="far fa-star"></i>
+                        </button>
+                        <button class="btn-icon" id="deleteNote">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn-icon" id="closeEditor">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <textarea id="noteContent" placeholder="Comece a escrever..."></textarea>
+                    <div class="note-tags">
+                        <input type="text" id="tagInput" placeholder="Adicionar categoria...">
+                        <div class="tags-container" id="tagsContainer"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="note-info">
+                        <span id="charCount">0 caracteres</span>
+                        <span id="lastEdited">Modificado agora</span>
+                    </div>
+                    <button class="btn-primary" id="saveNote">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="beletin.js"></script>
+</body>
+</html>
